@@ -1,4 +1,4 @@
-Each rule has a **properties** section that determines which objects should be manipulated by the rule.
+Each rule has a **match** section that determines which objects should be manipulated by the rule.
 
 SKSE provides many data fields which can be matched. They fit broadly into these types:
 * **Enumeration** - A predetermined set of values, which are specific to each field.
@@ -16,7 +16,7 @@ Data can be matched in the following ways:
 The following fields are available on every object type.
 
 ## formType
-Specifies the type of form this rule applies to. It is recommended to always supply this value, as it can dictate how other data is handled, like the [[subType custom data|Custom Data#subType]].
+Specifies the type of form this rule applies to. It is recommended to always supply this value, as it can dictate how other data is handled, such as [[subType assignment|Data Assignment#subType]].
 
 Type: Enumeration
 
