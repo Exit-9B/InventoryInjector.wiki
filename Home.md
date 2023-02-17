@@ -10,12 +10,12 @@ The format of the JSON config looks like this:
 {
   "rules": [
     {
-      "properties": {
+      "match": {
         // Properties to match the objects this rule applies to
         // ...
       },
-      "customData": {
-        // Custom data that will be set for matching objects
+      "assign": {
+        // Custom data that will be assigned to matching objects
         // ...
       }
     },
@@ -25,5 +25,5 @@ The format of the JSON config looks like this:
 }
 ```
 
-For information about **properties**, see [[Properties]].  
-For information about **customData**, see [[Custom Data]].
+For information about **match** specification, see [[Matching]].  
+For information about **assign** specification, see [[Data Assignment]].
