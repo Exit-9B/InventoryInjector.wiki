@@ -9,8 +9,9 @@ SKSE provides many data fields which can be matched. They fit broadly into these
 * **Array** - A list of multiple sub-values. For these properties, configurations can provide a single value or array of values that the array must contain. See the [keywords](#keywords) section for an example.
 
 Data can be matched in the following ways:
-* **Exact value** - The field must match (or contain) the exact value(s) provided.
+* **Exact value** - The field must match the exact value provided, or if it is an array, it must contain the value.
 * **Multiple values** - The field can match *any* of multiple values, specified by an object with the "anyOf" property. (See [formId](#formId) for an example).
+* **Numerical range** - For numerical fields, it can match a range of values, specified by an object with the "min" and/or "max" properties.
 
 # Common Data
 The following fields are available on every object type.
@@ -186,8 +187,29 @@ Type: Number
 
 Type: Boolean
 
+# Ammo Data
+The following fields are available for Ammo forms.
+
+## flags
+
+Type: Array of Enumeration
+
+Values:
+* IgnoresNormalWeaponResistance
+* NonPlayable
+* NonBolt
+
+## damage
+
+Type: Number
+
+## isEnchanted
+
+Type: Boolean
+
 # Weapon Data
 The following fields are available for Weapon forms.
+
 ## weaponType
 The animation type of the Weapon.
 
@@ -357,7 +379,6 @@ Example:
 
 ## teachesSkill
 
-
 Type: Enumeration
 
 Values:
@@ -390,6 +411,26 @@ The following fields are available for Spell, Scroll, Ingredient, Potion, and En
 ## spellName
 
 Type: String
+
+## magnitude
+
+Type: Number
+
+## duration
+
+Type: Number
+
+## area
+
+Type: Number
+
+## effectName
+
+Type: String
+
+## effectFlags
+
+Type: Array of Enumeration
 
 ## school
 
@@ -430,8 +471,16 @@ Type: Enumeration
 The following fields are available for Spell and Scroll forms.
 
 ## spellType
+
+Type: Enumeration
+
 ## trueCost
+
+Type: Number
+
 ## equipSlot
+
+Type: FormID
 
 # Potion Data
 The following fields are available for Potion forms.
