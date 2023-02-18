@@ -6,6 +6,97 @@ Rules are evaluated in 2 passes. The first pass is for assigning [informational 
 
 ## subType
 
+### Armor
+* Head
+* Hair
+* LongHair
+* Body
+* Forearms
+* Hands
+* Shield
+* Calves
+* Feet
+* Circlet
+* Amulet
+* Ears
+* Ring
+* Tail
+
+### Ammo
+* Arrow
+* Bolt
+
+### Weapon
+* Melee
+* Sword
+* Dagger
+* WarAxe
+* Mace
+* Greatsword
+* Battleaxe
+* Warhammer
+* Bow
+* Crossbow
+* Staff
+* Pickaxe
+* WoodAxe
+
+### Soul Gem
+* None
+* Petty
+* Lesser
+* Common
+* Greater
+* Grand
+* Azura
+
+### Potion
+* Health
+* HealRate
+* HealRateMult
+* Magicka
+* MagickaRate
+* MagickaRateMult
+* Stamina
+* StaminaRate
+* StaminaRateMult
+* FireResist
+* ElectricResist
+* FrostResist
+* Potion
+* Drink
+* Food
+* Poison
+
+### Book
+* SpellTome
+* Note
+* Recipe
+
+### Misc Item
+* Gem
+* DragonClaw
+* Artifact
+* Leather
+* LeatherStrips
+* Hide
+* Remains
+* Ingot
+* Tool
+* ChildrensClothes
+* Toy
+* Firewood
+* Fastener
+* WeaponRack
+* Shelf
+* Furniture
+* Exterior
+* Container
+* HousePart
+* Clutter
+* Lockpick
+* Gold
+
 ## subTypeDisplay
 
 # Icon Data
