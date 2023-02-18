@@ -16,7 +16,7 @@ Data can be matched in the following ways:
 The following fields are available on every object type.
 
 ## formType
-Specifies the type of form this rule applies to. It is recommended to always supply this value, as it can dictate how other data is handled, such as [[subType assignment|Data Assignment#subType]].
+Specifies the type of form this rule applies to. It is recommended to always supply this value, as it can dictate how other data is handled, such as [[subType assignment|Assigning Data#subType]].
 
 Type: Enumeration
 
