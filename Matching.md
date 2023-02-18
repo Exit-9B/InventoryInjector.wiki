@@ -1,7 +1,7 @@
 Each rule has a **match** section that determines which objects should be manipulated by the rule.
 
 SKSE provides many data fields which can be matched. They fit broadly into these types:
-* **Enumeration** - A predetermined set of values, which are specific to each field.
+* **Enumeration** - A value from a predetermined set, specific to each field.
 * **FormID** - The numerical ID assigned to each form. See the [formId](#formId) section below for details on how to match this type.
 * **String** - A text value.
 * **Number** - A numerical value.
@@ -10,7 +10,7 @@ SKSE provides many data fields which can be matched. They fit broadly into these
 
 Data can be matched in the following ways:
 * **Exact value** - The field must match (or contain) the exact value(s) provided.
-* **Multiple values** - The field can match any of multiple values, specified by an object with the "anyOf" property. (See [formId](#formId) for an example).
+* **Multiple values** - The field can match *any* of multiple values, specified by an object with the "anyOf" property. (See [formId](#formId) for an example).
 
 # Common Data
 The following fields are available on every object type.
@@ -37,7 +37,9 @@ Values:
 
 Example:
 ```jsonc
-"formType": "MiscItem"
+"match": {
+  "formType": "MiscItem"
+}
 ```
 
 ## formId
@@ -49,28 +51,34 @@ FormIDs are specified by the filename of the plugin and the relative FormID, sep
 
 Example:
 ```jsonc
-"formID": "Dragonborn.esm|247F9"
+"match": {
+  "formType": "MiscItem",
+  "formID": "Dragonborn.esm|247F9"
+}
 ```
 
 You may also want to specify multiple FormIDs, in which case you can create an object with the "anyOf" property to specify them in an array.
 
 Example:
 ```jsonc
-"formID": {
-  "anyOf": [
-    "Skyrim.esm|DDEFB",
-    "Skyrim.esm|EF07A",
-    "Skyrim.esm|F33CD",
-    "Skyrim.esm|F33CE",
-    "Skyrim.esm|F33CF",
-    "Skyrim.esm|F33D0",
-    "Skyrim.esm|F33D1",
-    "Skyrim.esm|F33D2",
-    "Skyrim.esm|F33D3",
-    "Skyrim.esm|F33D4",
-    "Skyrim.esm|F33D5",
-    "Skyrim.esm|F33E0"
-  ]
+"match": {
+  "formType": "Book",
+  "formID": {
+    "anyOf": [
+      "Skyrim.esm|DDEFB",
+      "Skyrim.esm|EF07A",
+      "Skyrim.esm|F33CD",
+      "Skyrim.esm|F33CE",
+      "Skyrim.esm|F33CF",
+      "Skyrim.esm|F33D0",
+      "Skyrim.esm|F33D1",
+      "Skyrim.esm|F33D2",
+      "Skyrim.esm|F33D3",
+      "Skyrim.esm|F33D4",
+      "Skyrim.esm|F33D5",
+      "Skyrim.esm|F33E0"
+    ]
+  }
 }
 ```
 
@@ -81,14 +89,30 @@ Type: Array of String
 
 Example:
 ```jsonc
-"keywords": "WeapTypeSpear"
+"match": {
+  "formType": "Weapon",
+  "keywords": "WeapTypeSpear"
+}
 ```
 
 # Armor Data
 The following fields are available for Armor forms.
 
+## parts
+All biped object slots used by the Armor.
+
+Type: Array of Number
+
+Example:
+```jsonc
+"match": {
+  "formType": "Armor",
+  "parts": [ 31, 32 ]
+}
+```
+
 ## mainPart
-The main slot used by the armor.
+The main biped object slot used by the Armor.
 
 Type: Number
 
@@ -128,39 +152,279 @@ Each armor slot is a number between 30 and 61. When an armor has multiple slots,
 
 Example:
 ```jsonc
-"mainPart": 46
+"match": {
+  "formType": "Armor",
+  "mainPart": 46
+}
 ```
 
 ## weightClass
+The weight class of the Armor. Non-armor items are classified as Clothing or Jewelry based on their keywords.
+
+Type: Enumeration
+
+Values:
+* Light
+* Heavy
+* None
+* Clothing (**VendorItemClothing** keyword)
+* Jewelry (**VendorItemJewelry** keyword)
+
+Example:
+```jsonc
+"match": {
+  "formType": "Armor",
+  "weightClass": "Heavy"
+}
+```
+
+## armor
+
+Type: Number
+
+## isEnchanted
+
+Type: Boolean
 
 # Weapon Data
 The following fields are available for Weapon forms.
 ## weaponType
+The animation type of the Weapon.
+
+Type: Enumeration
+
+Values:
+* HandToHandMelee
+* OneHandSword
+* OneHandDagger
+* OneHandAxe
+* OneHandMace
+* TwoHandSword
+* TwoHandAxe
+* Bow
+* Staff
+* Crossbow
+
+```jsonc
+"match": {
+  "formType": "Weapon",
+  "weaponType": "TwoHandSword"
+}
+```
+
+## speed
+
+Type: Number
+
+## reach
+
+Type: Number
+
+## stagger
+
+Type: Number
+
+## critDamage
+
+Type: Number
+
+## minRange
+
+Type: Number
+
+## maxRange
+
+Type: Number
+
+## baseDamage
+
+Type: Number
+
+## equipSlot
+
+Type: FormID
+
+## damage
+
+Type: Number
+
+## isEnchanted
+
+Type: Boolean
+
+## isPoisoned
+
+Type: Boolean
 
 # Soul Gem Data
 The following fields are available for Soul Gem forms.
 
 ## gemSize
+The capacity of the Soul Gem.
+
+Type: Enumeration
+
+Values:
+* None
+* Petty
+* Lesser
+* Common
+* Greater
+* Grand
+
+Example:
+```jsonc
+"match": {
+  "formType": "SoulGem",
+  "gemSize": "Greater"
+}
+```
+
 ## soulSize
+The size of the soul in the Soul Gem.
+
+Type: Enumeration
+
+Values:
+* None
+* Petty
+* Lesser
+* Common
+* Greater
+* Grand
+
+Example:
+```jsonc
+"match": {
+  "formType": "SoulGem",
+  "soulSize": "Common"
+}
+```
+
+## status
+Indicates how full the Soul Gem is.
+
+Type: Enumeration
+
+Values:
+* Empty
+* Partial
+* Full
+
+Example:
+```jsonc
+"match": {
+  "formType": "SoulGem",
+  "status": "Partial"
+}
+```
 
 # Book Data
 The following fields are available for Book forms.
 
+## flags
+
+Type: Array of Enumeration
+
+Values:
+* TeachesSpell
+* TeachesSkill
+* Read
+
+```jsonc
+"match": {
+  "formType": "Book",
+  "flags": "Read"
+}
+```
+
 ## bookType
+Distinguishes between Books and Notes. This data is not normally available in Skyrim SE, but I4 automatically sets the type to Note for any Book that has "Note" in its 3D model filename.
+
+Type: Enumeration
+
+Values:
+* Book
+* Note
+
+Example:
+```jsonc
+"match": {
+  "formType": "Book",
+  "bookType": "Note"
+}
+```
+
 ## teachesSkill
+
+
+Type: Enumeration
+
+Values:
+* OneHanded
+* TwoHanded
+* Marksman
+* Block
+* Smithing
+* HeavyArmor
+* LightArmor
+* Pickpocket
+* Lockpicking
+* Sneak
+* Alchemy
+* Speechcraft
+* Alteration
+* Conjuration
+* Destruction
+* Illusion
+* Restoration
+* Enchanting
+
 ## teachesSpell
+
+Type: FormID
 
 # Common Magic Data
 The following fields are available for Spell, Scroll, Ingredient, Potion, and Enchantment forms.
 
 ## spellName
+
+Type: String
+
 ## school
+
+Type: Enumeration
+
+Values:
+* Alteration
+* Conjuration
+* Destruction
+* Illusion
+* Restoration
+
 ## skillLevel
+
+Type: Number
+
 ## archetype
+
+Type: Enumeration
+
 ## deliveryType
-## actorValue
+
+Type: Enumeration
+
 ## castType
-## magicType
+
+Type: Enumeration
+
+## primaryValue
+
+Type: Enumeration
+
+## resistance
+
+Type: Enumeration
 
 # Spell Data
 The following fields are available for Spell and Scroll forms.
@@ -171,9 +435,13 @@ The following fields are available for Spell and Scroll forms.
 
 # Potion Data
 The following fields are available for Potion forms.
-## useSound
 
-# Enchantment Data
-The following fields are available for Enchantment forms.
-## baseEnchant
-## restrictions
+## flags
+
+Type: Array of Enumeration
+
+Values:
+* ManualCalc
+* Food
+* Medicine
+* Poison
