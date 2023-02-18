@@ -8,6 +8,7 @@ Configuration files live in `SKSE\Plugins\InventoryInjector`. Each configuration
 The format of the JSON config looks like this:
 ```jsonc
 {
+  "$schema": "https://raw.githubusercontent.com/Exit-9B/InventoryInjector/main/docs/InventoryInjector.schema.json",
   "rules": [
     {
       "match": {
