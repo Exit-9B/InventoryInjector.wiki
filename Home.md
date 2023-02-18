@@ -26,4 +26,4 @@ The format of the JSON config looks like this:
 ```
 
 For information about **match** specification, see [[Matching]].  
-For information about **assign** specification, see [[Data Assignment]].
+For information about **assign** specification, see [[Assigning Data]].
