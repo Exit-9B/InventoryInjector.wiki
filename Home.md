@@ -26,5 +26,7 @@ The format of the JSON config looks like this:
 }
 ```
 
+The **$schema** property is supported by some text editors, such as [Visual Studio Code](https://code.visualstudio.com/), to validate the file against a JSON Schema specification, as well as provide auto-completion while editing.
+
 For information about **match** specification, see [[Matching]].  
 For information about **assign** specification, see [[Assigning Data]].
