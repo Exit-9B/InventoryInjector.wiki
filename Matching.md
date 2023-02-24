@@ -2,7 +2,7 @@ Each rule has a **match** section that determines which objects should be manipu
 
 SKSE provides many data fields which can be matched. They fit broadly into these types:
 * **Enumeration** - A value from a predetermined set, specific to each field.
-* **FormID** - The numerical ID assigned to each form. See the [formId](#formId) section below for details on how to match this type.
+* **FormID** - The numerical ID assigned to each form. See the [formId](#formid) section below for details on how to match this type.
 * **String** - A text value.
 * **Number** - A numerical value.
 * **Boolean** - A true or false value.
@@ -10,14 +10,14 @@ SKSE provides many data fields which can be matched. They fit broadly into these
 
 Data can be matched in the following ways:
 * **Exact value** - The field must match the exact value provided, or if it is an array, it must contain the value.
-* **Multiple values** - The field can match *any* of multiple values, specified by an object with the "anyOf" property. (See [formId](#formId) for an example).
+* **Multiple values** - The field can match *any* of multiple values, specified by an object with the "anyOf" property. (See [formId](#formid) for an example).
 * **Numerical range** - For numerical fields, it can match a range of values, specified by an object with the "min" and/or "max" properties.
 
 # Common Data
 The following fields are available on every object type.
 
 ## formType
-Specifies the type of form this rule applies to. It is recommended to always supply this value, as it can dictate how other data is handled, such as [[subType assignment|Assigning Data#subType]].
+Specifies the type of form this rule applies to. It is recommended to always supply this value, as it can dictate how other data is handled, such as [[subType assignment|Assigning Data#subtype]].
 
 Type: Enumeration
 
@@ -37,7 +37,7 @@ Values:
 * Weapon
 
 Example:
-```jsonc
+```json
 "match": {
   "formType": "MiscItem"
 }
@@ -51,7 +51,7 @@ Type: FormID
 FormIDs are specified by the filename of the plugin and the relative FormID, separated by a vertical bar (|).
 
 Example:
-```jsonc
+```json
 "match": {
   "formType": "MiscItem",
   "formID": "Dragonborn.esm|247F9"
@@ -61,7 +61,7 @@ Example:
 You may also want to specify multiple FormIDs, in which case you can create an object with the "anyOf" property to specify them in an array.
 
 Example:
-```jsonc
+```json
 "match": {
   "formType": "Book",
   "formID": {
@@ -89,7 +89,7 @@ Keywords assigned to an object.
 Type: Array of String
 
 Example:
-```jsonc
+```json
 "match": {
   "formType": "Weapon",
   "keywords": "WeapTypeSpear"
@@ -100,12 +100,12 @@ Example:
 The following fields are available for Armor forms.
 
 ## parts
-All biped object slots used by the Armor.
+All [biped object slots](https://wiki.nexusmods.com/index.php/Skyrim_bodyparts_number) used by the Armor.
 
 Type: Array of Number
 
 Example:
-```jsonc
+```json
 "match": {
   "formType": "Armor",
   "parts": [ 31, 32 ]
@@ -113,7 +113,7 @@ Example:
 ```
 
 ## mainPart
-The main biped object slot used by the Armor.
+The main [biped object slot](https://wiki.nexusmods.com/index.php/Skyrim_bodyparts_number) used by the Armor.
 
 Type: Number
 
@@ -152,7 +152,7 @@ Each armor slot is a number between 30 and 61. When an armor has multiple slots,
 * 61 - FX01
 
 Example:
-```jsonc
+```json
 "match": {
   "formType": "Armor",
   "mainPart": 46
@@ -172,7 +172,7 @@ Values:
 * Jewelry (**VendorItemJewelry** keyword)
 
 Example:
-```jsonc
+```json
 "match": {
   "formType": "Armor",
   "weightClass": "Heavy"
@@ -227,7 +227,7 @@ Values:
 * Staff
 * Crossbow
 
-```jsonc
+```json
 "match": {
   "formType": "Weapon",
   "weaponType": "TwoHandSword"
@@ -295,7 +295,7 @@ Values:
 * Grand
 
 Example:
-```jsonc
+```json
 "match": {
   "formType": "SoulGem",
   "gemSize": "Greater"
@@ -316,7 +316,7 @@ Values:
 * Grand
 
 Example:
-```jsonc
+```json
 "match": {
   "formType": "SoulGem",
   "soulSize": "Common"
@@ -334,7 +334,7 @@ Values:
 * Full
 
 Example:
-```jsonc
+```json
 "match": {
   "formType": "SoulGem",
   "status": "Partial"
@@ -353,7 +353,7 @@ Values:
 * TeachesSkill
 * Read
 
-```jsonc
+```json
 "match": {
   "formType": "Book",
   "flags": "Read"
@@ -370,7 +370,7 @@ Values:
 * Note
 
 Example:
-```jsonc
+```json
 "match": {
   "formType": "Book",
   "bookType": "Note"
@@ -432,6 +432,25 @@ Type: String
 
 Type: Array of Enumeration
 
+Values:
+* Hostile
+* Recover
+* Detrimental
+* SnapToNavMesh
+* NoHitEvent
+* DispelWithKeywords
+* NoDuration
+* NoArea
+* FXPersist
+* GoryVisuals
+* HideInUI
+* NoRecast
+* PowerAffectsMagnitude
+* PowerAffectsDuration
+* Painless
+* NoHitEffect
+* NoDeathDispel
+
 ## school
 
 Type: Enumeration
@@ -451,21 +470,47 @@ Type: Number
 
 Type: Enumeration
 
+Values: [Effect Archetypes](https://ck.uesp.net/wiki/Magic_Effect#Effect_Archetypes) (remove spaces)
+
 ## deliveryType
 
 Type: Enumeration
+
+Values:
+* Self
+* Touch
+* Aimed
+* TargetActor
+* TargetLocation
 
 ## castType
 
 Type: Enumeration
 
+Values:
+* ConstantEffect
+* FireAndForget
+* Concentration
+* Scroll
+
 ## primaryValue
 
 Type: Enumeration
 
+Values: [Actor Values](https://ck.uesp.net/wiki/Actor_Value)
+
 ## resistance
 
 Type: Enumeration
+
+Values:
+* DamageResist
+* PoisonResist
+* FireResist
+* ElectricResist
+* FrostResist
+* MagicResist
+* DiseaseResist
 
 # Spell Data
 The following fields are available for Spell and Scroll forms.
@@ -473,6 +518,22 @@ The following fields are available for Spell and Scroll forms.
 ## spellType
 
 Type: Enumeration
+
+Values:
+* Spell
+* Disease
+* Power
+* LesserPower
+* Ability
+* Poison
+* Enchantment
+* Potion
+* WortCraft
+* LeveledSpell
+* Addiction
+* VoicePower
+* StaffEnchantment
+* Scroll
 
 ## trueCost
 
