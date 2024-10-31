@@ -54,7 +54,7 @@ Example:
 ```json
 "match": {
   "formType": "MiscItem",
-  "formID": "Dragonborn.esm|247F9"
+  "formId": "Dragonborn.esm|247F9"
 }
 ```
 
@@ -64,7 +64,7 @@ Example:
 ```json
 "match": {
   "formType": "Book",
-  "formID": {
+  "formId": {
     "anyOf": [
       "Skyrim.esm|DDEFB",
       "Skyrim.esm|EF07A",
